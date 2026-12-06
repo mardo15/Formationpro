@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formation Business Digital</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#0b1220;--card:#131c30;--tx:#eef2fa;--mu:#9fb0cc;--ac:#f5b301;--ac2:#2f6bff;--ok:#22c55e;--bd:#24304d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+a{color:var(--ac)}header{position:sticky;top:0;z-index:5;background:#0b1220ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:8px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;cursor:pointer}.logo b{color:var(--ac)}nav{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{background:var(--ac);color:#111;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}button.r{background:#ef4444;color:#fff}button.s{padding:6px 10px;font-size:12px}
+.hero{padding:60px 18px;text-align:center;background:radial-gradient(circle at 50% 0,#1d3a8a55,transparent 60%)}
+.hero h1{font-size:clamp(28px,6vw,46px);margin:0 0 12px}.hero p{color:var(--mu);max-width:640px;margin:0 auto 22px;line-height:1.6}
+.stats{display:flex;justify-content:center;gap:28px;margin-top:26px;flex-wrap:wrap;color:var(--mu);font-size:13px}.stats b{display:block;color:var(--ac);font-size:22px}
+main{max-width:1050px;margin:auto;padding:24px 16px 60px}h2{margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cv{height:150px;display:flex;align-items:center;justify-content:center;font-size:56px;background-size:cover;background-position:center}
+.cb{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.cb h3{margin:0}.cb p{color:var(--mu);font-size:13.5px;line-height:1.5;margin:0;flex:1}
+.pr{color:var(--ac);font-weight:800;font-size:18px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+input,textarea,select{width:100%;background:#0b1220;border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:11px;margin:5px 0 10px;font:inherit}textarea{min-height:110px}
+label{font-size:13px;color:var(--mu)}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#ffffff14}.ok{background:#22c55e33;color:#86efac}.wa{background:#f5b30133;color:#fcd34d}
+.pop{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:14px;z-index:20;overflow:auto}.pop>div{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;max-width:480px;width:100%;max-height:92vh;overflow:auto}
+.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.vid iframe{width:100%;height:100%;border:0}
+.vid .m{position:absolute;left:0;right:0;top:0;height:52px;background:linear-gradient(#000,#000d 70%,transparent);display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:600;z-index:2}
+.vid .m2{position:absolute;right:0;bottom:0;width:130px;height:46px;background:#000;z-index:2}
+.bar{height:8px;background:#ffffff18;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.vl{display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid var(--bd);border-radius:10px;margin:6px 0;cursor:pointer;gap:8px}.vl:hover{border-color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tabs button{background:transparent;color:var(--tx);border:1px solid var(--bd)}.tabs button.on{background:var(--ac);color:#111}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:24px}.note{font-size:12px;color:var(--mu)}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#07070b;--card:#101018;--tx:#f4efe3;--mu:#a9a392;--ac:#d4af37;--bd:#2b2616}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg)}
+h1,h2,h3,.logo{font-family:'Playfair Display',Georgia,serif}
+header{background:#07070bf2;border-bottom:1px solid #d4af3733;padding:14px 22px}
+.logo{letter-spacing:2px;font-size:17px}.logo b{color:var(--ac)}.crest{color:var(--ac);margin-right:6px}
+button,.btn{background:linear-gradient(135deg,#f3d37a,#d4af37 55%,#a8821c);color:#14110a;border-radius:999px;padding:11px 22px;box-shadow:0 6px 20px #d4af3722;transition:.25s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 26px #d4af3744}
+button.g{background:transparent;color:var(--tx);border:1px solid #d4af3755;box-shadow:none}button.r{background:#b91c1c;color:#fff}
+.hero{padding:96px 18px 84px;background:radial-gradient(ellipse at 50% -10%,#d4af3733,transparent 55%),radial-gradient(circle at 85% 80%,#4c1d9533,transparent 45%),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 70px),#07070b;border-bottom:1px solid #d4af3722}
+.eyebrow{color:var(--ac);letter-spacing:4px;font-size:12px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.1;font-weight:800}
+.hero p{font-size:17px;color:#c9c3b2}.stats b{font-family:'Playfair Display',serif;font-size:30px}
+h2{font-size:clamp(24px,4vw,34px);text-align:center;margin:56px 0 8px}
+h2:after{content:'';display:block;width:70px;height:2px;background:linear-gradient(90deg,transparent,var(--ac),transparent);margin:14px auto 28px}
+.card{border-radius:20px;background:linear-gradient(180deg,#14141d,#0d0d14);border:1px solid #d4af3730;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#d4af37aa;box-shadow:0 18px 40px #000a,0 0 0 1px #d4af3733}
+.cv{height:185px;border-bottom:1px solid #d4af3733}.cb h3{font-size:20px}.pr{font-family:'Playfair Display',serif;font-size:22px}
+.tag{border:1px solid #d4af3733}.box{border-radius:16px;background:linear-gradient(180deg,#14141d,#0d0d14);border-color:#d4af3726}
+.feat{text-align:center;padding:22px 14px}.feat i{font-style:normal;font-size:34px;display:block;margin-bottom:10px}.feat b{display:block;margin-bottom:6px;color:var(--ac);font-family:'Playfair Display',serif;font-size:17px}.feat span{font-size:13px;color:var(--mu);line-height:1.5}
+.steps .box{text-align:center;font-weight:500}
+input,textarea,select{border-radius:12px;background:#0a0a10;border-color:#d4af3733}input:focus,textarea:focus,select:focus{outline:0;border-color:var(--ac)}
+.pop>div{background:#101018;border-color:#d4af3755;border-radius:22px}.bar i{background:linear-gradient(90deg,#d4af37,#f3d37a)}
+footer{border-top:1px solid #d4af3722;margin-top:30px;padding:34px;letter-spacing:1px}
+</style>
+<style>
+:root{--bg:#faf3e0;--card:#fffaf0;--tx:#2a2210;--mu:#7d6f4e;--ac:#b8860b;--bd:#e6d6a8}
+body{background:linear-gradient(180deg,#fbf5e6,#f3e7c6) fixed}
+header{background:#fbf5e6f2;border-bottom:1px solid #d4af3766}
+.logo{color:#2a2210}.crest,.logo b{color:#b8860b}
+.hero{background:radial-gradient(ellipse at 50% -10%,#e9c75a66,transparent 60%),radial-gradient(circle at 88% 85%,#ffffffcc,transparent 45%),repeating-linear-gradient(90deg,#b8860b0d 0 1px,transparent 1px 70px),#f7edcf;border-bottom:1px solid #d4af3755}
+.hero p{color:#5e5233}.eyebrow{color:#9a6f08}.stats b{color:#9a6f08}
+.card,.box{background:linear-gradient(180deg,#fffdf6,#fbf1d6);border-color:#d9c27a88;box-shadow:0 6px 22px #b8860b14}
+.card:hover{box-shadow:0 18px 40px #b8860b33;border-color:#b8860b}
+.pop>div{background:#fffaf0;border-color:#d9c27a}.cv{border-bottom-color:#d9c27a}
+input,textarea,select{background:#fffdf7;color:#2a2210;border-color:#dcc984}
+.tag{background:#b8860b14;border-color:#d9c27a}.ok{background:#16a34a22;color:#166534}.wa{background:#d9770622;color:#92400e}
+button.g{color:#2a2210;border-color:#b8860b88}.bar{background:#b8860b24}
+footer{border-top:1px solid #d9c27a;color:#7d6f4e}td,th{border-color:#e6d6a8}.vl{background:#fffdf6;border-color:#e6d6a8}
+h2:after{background:linear-gradient(90deg,transparent,#b8860b,transparent)}
+</style>
+<style>
+.cover{height:280px;background-size:cover;background-position:center;position:relative}.cover .ov{position:absolute;inset:0;background:linear-gradient(180deg,#0002,#000c);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:26px 18px;text-align:center}.cover h1{margin:6px 0 0;font-size:clamp(28px,6vw,48px);color:#fff}.cover .eyebrow{color:#f3d37a;margin:0}
+.acts{display:flex;gap:8px}.acts button{flex:1;padding:10px 8px;font-size:13px}.more{font-size:13px;text-align:center;color:var(--ac);cursor:pointer;font-weight:600}
+</style>
+</head><body>
+<header><div class="logo" onclick="go('home')"><span class="crest">◆</span>FORMATION <b>BUSINESS DIGITAL</b></div>
+<nav id="nav"></nav></header>
+<div id="app"></div><div id="pop"></div>
+<footer>© Formation Business Digital — Formations professionnelles en ligne</footer>
+<script>
+const ADMIN={email:'similienmardoche5@gmail.com',nom:'Similien Mardoché',h:'e99156fce0575cba2229e349746d190942dcd37af311389fd68890fa119bf021'};
+const $=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const MC='44941364',NC='43955161';
+const DEF=[
+{id:'ia',titre:'Intelligence artificielle',prix:1500,icon:'🤖',img:'',grad:'#2f6bff,#7c3aed',description:"Maîtrisez les outils d'IA (ChatGPT, Claude, génération d'images) pour gagner du temps, créer du contenu et booster votre activité.",videos:[]},
+{id:'pd',titre:'Créer un produit digital',prix:1500,icon:'📦',img:'',grad:'#f59e0b,#ef4444',description:"Concevez, produisez et vendez un ebook, une formation ou un modèle numérique, de l'idée jusqu'aux premières ventes.",videos:[]},
+{id:'ent',titre:'Entrepreneuriat',prix:2500,icon:'🚀',img:'',grad:'#10b981,#0ea5e9',description:"Lancez et développez votre entreprise : idée, business model, finances, marketing et leadership.",videos:[]},
+{id:'ora',titre:"L'art oratoire",prix:1500,icon:'🎤',img:'',grad:'#ec4899,#8b5cf6',description:"Parlez avec impact, captivez votre audience et apprenez l'art de convaincre et d'influencer en public.",videos:[]},
+{id:'web',titre:'Création de site web',prix:3000,icon:'💻',img:'',grad:'#06b6d4,#3b82f6',description:"Créez des sites web professionnels de A à Z : conception, mise en ligne et hébergement à moindre coût.",videos:[]}];
+let sb=null,cfg=L('cfg',{}),me=L('me',null),adm=sessionStorage.getItem('adm')==='1';
+function initSb(){sb=(cfg.url&&cfg.key&&window.supabase)?supabase.createClient(cfg.url,cfg.key):null}initSb();
+async function getF(){if(sb){const{data,error}=await sb.from('formations').select('*').order('created_at');if(!error){if(data.length)return data;if(adm){await sb.from('formations').upsert(DEF);return DEF}return DEF}}return L('F',DEF)}
+async function saveF(f){if(sb){await sb.from('formations').upsert(f)}else{const a=L('F',DEF),i=a.findIndex(x=>x.id==f.id);i>=0?a[i]=f:a.push(f);S('F',a)}}
+async function delF(id){if(sb)await sb.from('formations').delete().eq('id',id);else S('F',L('F',DEF).filter(x=>x.id!=id))}
+async function getI(){if(sb){const{data}=await sb.from('inscriptions').select('*').order('created_at',{ascending:false});return data||[]}return L('I',[])}
+async function saveI(i){if(sb){const{error}=await sb.from('inscriptions').upsert(i);if(error)alert('Erreur: '+error.message)}else{const a=L('I',[]),k=a.findIndex(x=>x.id==i.id);k>=0?a[k]=i:a.unshift(i);S('I',a)}}
+async function delI(id){if(sb)await sb.from('inscriptions').delete().eq('id',id);else S('I',L('I',[]).filter(x=>x.id!=id))}
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const PH={ia:'photo-1677442136019-21780ecad995',pd:'photo-1460925895917-afdab827c52f',ent:'photo-1556761175-5973dc0f32e7',ora:'photo-1475721027785-f74eccf877e2',web:'photo-1498050108023-c5249f4df085'};
+const drv=u=>{u=(u||'').trim();if(!/drive\.google\.com|docs\.google\.com/.test(u))return u;const m=u.match(/\/d\/([\w-]+)/)||u.match(/[?&]id=([\w-]+)/);return m?`https://lh3.googleusercontent.com/d/${m[1]}=w1000`:u};
+const gr=f=>{const u=drv(f.img)||(PH[f.id]?`https://images.unsplash.com/${PH[f.id]}?auto=format&fit=crop&w=800&q=70`:'');const[c1,c2]=(f.grad||'#2f6bff,#7c3aed').split(',');const s=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${c1}'/><stop offset='1' stop-color='${c2}'/></linearGradient><radialGradient id='b'><stop offset='0' stop-color='#fff' stop-opacity='.4'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><rect width='400' height='240' fill='url(#a)'/><circle cx='330' cy='30' r='150' fill='url(#b)'/><circle cx='50' cy='230' r='120' fill='none' stroke='#fff' stroke-opacity='.2' stroke-width='2'/><circle cx='50' cy='230' r='80' fill='none' stroke='#fff' stroke-opacity='.2' stroke-width='2'/><circle cx='360' cy='200' r='60' fill='none' stroke='#fff' stroke-opacity='.15' stroke-width='2'/><path d='M0 175 Q100 125 200 165 T400 135 V240 H0Z' fill='#000' fill-opacity='.32'/><circle cx='200' cy='112' r='58' fill='#08080c' fill-opacity='.5' stroke='#f5d27a' stroke-width='2.5'/><circle cx='200' cy='112' r='68' fill='none' stroke='#f5d27a' stroke-opacity='.4'/><text x='200' y='134' font-size='60' text-anchor='middle'>${e(f.icon)}</text></svg>`;return `background-image:${u?`linear-gradient(180deg,transparent 45%,#000b),url('${e(u)}'),`:''}url('data:image/svg+xml,${encodeURIComponent(s).replace(/'/g,'%27')}');background-size:cover;background-position:center`};
+function nav(){$('#nav').innerHTML=(adm?`<button class="g" onclick="go('admin')">⚙️ Admin</button><button class="g" onclick="logout()">Quitter</button>`:`<button class="g" onclick="go('home')">Catalogue</button><button onclick="go('space')">🔑 Connexion</button><button class="g" onclick="go('login')" style="opacity:.6">🔒</button>`)}
+function go(v,a){nav();window.scrollTo(0,0);({home,space,login,admin,course})[v](a)}
+function logout(){adm=false;sessionStorage.removeItem('adm');go('home')}
+function close_(){$('#pop').innerHTML='';clearInterval(window.tm)}
+function pop(h){$('#pop').innerHTML=`<div class="pop" onclick="if(event.target==this)close_()"><div>${h}</div></div>`}
+
+async function home(){
+ $('#app').innerHTML='<div class="hero"><div class="eyebrow">✦ PLATEFORME PREMIUM DE FORMATION ✦</div><h1>Apprenez. Créez. <span style="color:var(--ac)">Réussissez.</span></h1><p>Une plateforme de formation professionnelle en ligne : des cours en vidéo pour développer vos compétences et lancer votre activité, à votre rythme.</p><button onclick="document.getElementById(\'cat\').scrollIntoView({behavior:\'smooth\'})">Voir le catalogue</button><div class="stats"><div><b>5+</b>Formations</div><div><b>100%</b>En ligne</div><div><b>24/7</b>Accès illimité</div></div></div><main><h2 id="cat">Catalogue des formations</h2><div class="grid" id="g">Chargement…</div><h2>Pourquoi nous choisir</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"><div class="box feat"><i>🎬</i><b>Vidéos de qualité</b><span>Des cours clairs et structurés, accessibles à tout moment.</span></div><div class="box feat"><i>♾️</i><b>Accès illimité</b><span>Apprenez à votre rythme, depuis votre téléphone ou ordinateur.</span></div><div class="box feat"><i>📱</i><b>Paiement mobile</b><span>Réglez simplement par MonCash ou NatCash.</span></div><div class="box feat"><i>📈</i><b>Suivi de progression</b><span>Visualisez votre avancement et terminez chaque formation.</span></div></div><h2>Comment s inscrire ?</h2><div class="steps"><div class="box">① Choisissez votre formation</div><div class="box">② Remplissez le formulaire et payez par MonCash ou NatCash</div><div class="box">③ Après approbation, accédez à vos vidéos dans « Mon espace »</div></div></main>';
+ const F=await getF();$('#g').innerHTML=F.map(f=>`<div class="card"><div class="cv" style="cursor:pointer;${gr(f)}" onclick="go('course','${e(f.id)}')"></div><div class="cb"><h3>${e(f.titre)}</h3><p>${e(f.description)}</p><div class="row"><span class="pr">${e(f.prix)} G</span><span class="tag">${(f.videos||[]).length} vidéo(s)</span></div><div class="acts"><button onclick="enroll('${e(f.id)}')">S'inscrire</button><button class="g" onclick="go('space')">🔑 Connexion</button></div><div class="more" onclick="go('course','${e(f.id)}')">Voir les détails →</div></div></div>`).join('')}
+async function enroll(id){const f=(await getF()).find(x=>x.id==id);
+ pop(`<h3>Inscription — ${e(f.titre)}</h3><div class="box">Montant : <b class="pr">${e(f.prix)} G</b><br>Payez par <b>MonCash : ${MC}</b> ou <b>NatCash : ${NC}</b>, puis entrez la référence de la transaction.</div>
+ <label>Nom complet</label><input id="n"><label>Email (Gmail)</label><input id="m" type="email"><label>Téléphone (votre identifiant de connexion)</label><input id="t" type="tel"><label>Mot de passe (choisissez-le, minimum 4 caractères)</label><input id="k" type="password"><label>Méthode de paiement</label><select id="p"><option>MonCash</option><option>NatCash</option></select><label>Référence / ID de transaction</label><input id="r">
+ <div class="row"><button class="g" onclick="close_()">Annuler</button><button onclick="sendI('${e(id)}')">Envoyer</button></div>`)}
+async function sendI(fid){const v=k=>$('#'+k).value.trim(),i={id:'i'+Date.now(),nom:v('n'),email:v('m').toLowerCase(),tel:v('t'),formation_id:fid,methode:v('p'),ref:v('r'),statut:'attente',progress:{},created:new Date().toISOString()};
+ if(!i.nom||!i.email||!i.tel||!i.ref)return alert('Remplissez tous les champs.');await saveI(i);S('me',{email:i.email,tel:i.tel});me={email:i.email,tel:i.tel};pop(`<h3>✅ Demande envoyée</h3><p>Votre inscription sera approuvée après vérification du paiement. Revenez dans « Mon espace » avec votre email et téléphone.</p><button onclick="close_()">OK</button>`)}
+
+async function login(){$('#app').innerHTML=`<main style="max-width:420px"><h2>Connexion administrateur</h2><div class="box"><label>Email</label><input id="ae" type="email"><label>Mot de passe</label><input id="ap" type="password"><button onclick="doLogin()">Se connecter</button></div></main>`}
+async function doLogin(){const m=$('#ae').value.trim().toLowerCase();if(m==ADMIN.email&&await sha(m+'|'+$('#ap').value)==ADMIN.h){adm=true;sessionStorage.setItem('adm','1');go('admin')}else alert('Identifiants incorrects.')}
+
+async function space(){const q=me||{};$('#app').innerHTML=`<main style="max-width:560px"><h2>Mon espace</h2><div class="box"><label>Email</label><input id="se" value="${e(q.email||'')}"><label>Téléphone</label><input id="st" value="${e(q.tel||'')}"><button onclick="openSpace()">Accéder</button></div><div id="sp"></div></main>`;if(q.email&&q.tel)openSpace()}
+async function openSpace(){const em=$('#se').value.trim().toLowerCase(),tl=$('#st').value.trim();S('me',{email:em,tel:tl});me={email:em,tel:tl};
+ const [I,F]=[await getI(),await getF()],mine=I.filter(i=>i.email==em&&i.tel==tl);
+ $('#sp').innerHTML=mine.length?mine.map(i=>{const f=F.find(x=>x.id==i.formation_id)||{titre:'?',videos:[]},V=f.videos||[],d=V.filter((v,k)=>(i.progress||{})[k]?.done).length,p=V.length?Math.round(d/V.length*100):0;
+ return `<div class="box"><div class="row"><h3 style="margin:0">${e(f.titre)}</h3><span class="tag ${i.statut=='approuve'?'ok':'wa'}">${i.statut=='approuve'?'Approuvée':i.statut=='refuse'?'Refusée':'En attente'}</span></div>${i.statut=='approuve'?`<div class="bar" style="margin:10px 0"><i style="width:${p}%"></i></div><div class="note">${p}% terminé (${d}/${V.length})</div>`+V.map((v,k)=>`<div class="vl" onclick="play('${i.id}',${k})"><span>▶ ${e(v.t)}</span><span class="tag ${(i.progress||{})[k]?.done?'ok':''}">${(i.progress||{})[k]?.done?'✓ Terminé':e(v.min||'')+' min'}</span></div>`).join('')||'<p class="note">Les vidéos arrivent bientôt.</p>':'<p class="note">Votre paiement est en cours de vérification.</p>'}</div>`}).join(''):'<p class="note">Aucune inscription trouvée.</p>'}
+async function play(iid,k){const I=await getI(),i=I.find(x=>x.id==iid),f=(await getF()).find(x=>x.id==i.formation_id),v=f.videos[k];
+ pop(`<h3>${e(v.t)}</h3><div class="vid" oncontextmenu="return false"><div class="m">${e(v.t)}</div><iframe src="${embed(v.url)}" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer"></iframe><div class="m2"></div></div><p class="note" id="pg"></p><button class="g" onclick="close_();openSpace()">Fermer</button>`);
+ const need=Math.max(30,(+v.min||5)*60*0.5);i.progress=i.progress||{};let s=i.progress[k]?.s||0;
+ if(!i.progress[k]?.done){window.tm=setInterval(async()=>{if(document.hidden)return;s+=5;i.progress[k]={s,done:s>=need};$('#pg')&&($('#pg').textContent=i.progress[k].done?'✓ Vidéo marquée comme terminée':'Progression : '+Math.min(100,Math.round(s/need*50))+'%');if(i.progress[k].done){clearInterval(window.tm);await saveI(i)}else if(s%30==0)await saveI(i)},5000)}else $('#pg').textContent='✓ Vidéo terminée'}
+function embed(u){u=(u||'').trim();if(u.includes('/file/'))return u.replace('/file/','/embed/');if(u.includes('#!'))return u.replace('/#!','/embed#!');return u}
+
+async function admin(tab='ins'){if(!adm)return go('login');
+ $('#app').innerHTML=`<main><h2>Espace admin — ${e(ADMIN.nom)}</h2><div class="tabs">${[['ins','Inscriptions'],['for','Formations'],['cfg','Supabase']].map(([k,n])=>`<button class="${tab==k?'on':''}" onclick="admin('${k}')">${n}</button>`).join('')}</div><div id="ad"></div></main>`;
+ if(tab=='ins'){const [I,F]=[await getI(),await getF()];$('#ad').innerHTML=`<div style="overflow:auto"><table><tr><th>Élève</th><th>Formation</th><th>Paiement</th><th>Statut</th><th>Progression</th><th></th></tr>${I.map(i=>`<tr><td>${e(i.nom)}<br><span class="note">${e(i.email)}<br>${e(i.tel)}</span></td><td><select onchange="chF('${i.id}',this.value)" style="min-width:130px;margin:0">${F.map(f=>`<option value="${e(f.id)}" ${f.id==i.formation_id?'selected':''}>${e(f.titre)}</option>`).join('')}</select></td><td>${e(i.methode)}<br><span class="note">${e(i.ref)}</span></td><td><span class="tag ${i.statut=='approuve'?'ok':'wa'}">${e(i.statut)}</span></td><td>${(()=>{const f=F.find(x=>x.id==i.formation_id),n=(f?.videos||[]).length,d=Object.values(i.progress||{}).filter(x=>x.done).length;return n?`<div class="bar" style="width:80px"><i style="width:${Math.round(d/n*100)}%"></i></div><span class="note">${Math.round(d/n*100)}% (${d}/${n})</span>`:'—'})()}</td><td><button class="s" onclick="setSt('${i.id}','approuve')">Approuver</button> <button class="s r" onclick="setSt('${i.id}','refuse')">Refuser</button> <button class="s g" onclick="rc('${i.id}')">🔑 Code</button> <button class="s g" onclick="rmI('${i.id}')">🗑</button></td></tr>`).join('')||'<tr><td colspan=5>Aucune inscription.</td></tr>'}</table></div>`}
+ if(tab=='for'){const F=await getF();$('#ad').innerHTML=`<button onclick="editF()">➕ Ajouter une formation</button><div class="grid" style="margin-top:14px">${F.map(f=>`<div class="box"><b>${e(f.icon)} ${e(f.titre)}</b><br><span class="pr">${e(f.prix)} G</span> · ${(f.videos||[]).length} vidéo(s)<div class="row" style="margin-top:10px"><button class="s" onclick="editF('${f.id}')">Modifier / vidéos</button><button class="s r" onclick="rmF('${f.id}')">Supprimer</button></div></div>`).join('')}</div>`}
+ if(tab=='cfg')$('#ad').innerHTML=`<div class="box"><label>Supabase URL</label><input id="cu" value="${e(cfg.url||'')}" placeholder="https://xxxx.supabase.co"><label>Clé anon (publique)</label><input id="ck" value="${e(cfg.key||'')}"><button onclick="saveCfg()">Enregistrer</button><p class="note">Sans clés, les données restent dans ce navigateur uniquement. Avec Supabase, tout est partagé entre tous les visiteurs.</p></div><details class="box"><summary>SQL à exécuter dans Supabase (une fois)</summary><textarea readonly style="min-height:230px">create table formations(id text primary key,titre text,prix int,icon text,img text,grad text,description text,videos jsonb default '[]',created_at timestamptz default now());
+create table inscriptions(id text primary key,nom text,email text,tel text,formation_id text,methode text,ref text,statut text default 'attente',progress jsonb default '{}',code text,created text,created_at timestamptz default now());
+alter table formations enable row level security;alter table inscriptions enable row level security;
+create policy "all" on formations for all using(true) with check(true);
+create policy "all" on inscriptions for all using(true) with check(true);</textarea></details>`}
+function saveCfg(){cfg={url:$('#cu').value.trim(),key:$('#ck').value.trim()};S('cfg',cfg);initSb();alert('Enregistré.')}
+async function setSt(id,s){const i=(await getI()).find(x=>x.id==id);i.statut=s;await saveI(i);admin('ins')}
+async function rmI(id){if(confirm('Supprimer ?')){await delI(id);admin('ins')}}
+async function rmF(id){if(confirm('Supprimer la formation ?')){await delF(id);admin('for')}}
+async function editF(id){const f=id?(await getF()).find(x=>x.id==id):{id:'f'+Date.now(),titre:'',prix:1500,icon:'🎓',img:'',grad:'#2f6bff,#7c3aed',description:'',videos:[]};window.cur=f;window.up=(f.img||'').startsWith('data:')?f.img:'';
+ pop(`<h3>${id?'Modifier':'Nouvelle'} formation</h3><label>Titre</label><input id="ft" value="${e(f.titre)}"><label>Prix (Gourdes)</label><input id="fp" type="number" value="${e(f.prix)}"><label>Icône (emoji)</label><input id="fi" value="${e(f.icon)}"><label>Image : téléverser depuis votre appareil</label><div id="pv" style="height:110px;border-radius:12px;border:1px solid var(--bd);margin:5px 0;${gr(f)}"></div><input type="file" accept="image/*" onchange="upImg(this)"><label>ou lien image (URL ou Google Drive — partagez le fichier en « Tous ceux qui ont le lien »)</label><input id="fm" value="${e((f.img||'').startsWith('data:')?'':f.img)}"><label>Description</label><textarea id="fd">${e(f.description)}</textarea>
+ <label>Vidéos — une par ligne : Titre | lien Mega | durée en minutes</label><textarea id="fv" style="min-height:160px">${e((f.videos||[]).map(v=>`${v.t} | ${v.url} | ${v.min||''}`).join('\n'))}</textarea>
+ <div class="row"><button class="g" onclick="close_()">Annuler</button><button onclick="saveEd()">Enregistrer</button></div>`)}
+async function saveEd(){const f=window.cur;f.titre=$('#ft').value.trim();f.prix=+$('#fp').value;f.icon=$('#fi').value;f.img=$('#fm').value.trim()||window.up||'';f.description=$('#fd').value.trim();
+ f.videos=$('#fv').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]&&a[1]).map(a=>({t:a[0],url:a[1],min:+a[2]||5}));
+ if(!f.titre)return alert('Titre requis');await saveF(f);close_();admin('for')}
+async function chF(id,fid){const i=(await getI()).find(x=>x.id==id);i.formation_id=fid;i.progress={};await saveI(i)}
+function rc(id){pop(`<h3>Nouveau code secret</h3><input id="nc"><button onclick="rc2('${id}')">Enregistrer</button>`)}
+async function rc2(id){const I=await getI(),i=I.find(x=>x.id==id),v=$('#nc').value.trim();if(v.length<4)return alert('Minimum 4 caractères');const h=await sha(i.tel+'|'+v);for(const x of I.filter(x=>x.tel==i.tel)){x.code=h;await saveI(x)}close_();admin('ins')}
+async function sendI(fid){const v=k=>$('#'+k).value.trim(),t=v('t'),k=$('#k').value;const i={id:'i'+Date.now(),nom:v('n'),email:v('m').toLowerCase(),tel:t,formation_id:fid,methode:v('p'),ref:v('r'),statut:'attente',progress:{},created:new Date().toISOString()};
+ if(!i.nom||!i.email||!t||!i.ref)return alert('Remplissez tous les champs.');if(k.length<4)return alert('Code secret : minimum 4 caractères.');
+ const h=await sha(t+'|'+k),I=await getI(),ex=I.find(x=>x.tel==t);
+ if(ex&&ex.code!=h)return alert('Ce numéro est déjà inscrit. Entrez le même code secret qu\'avant.');
+ if(I.some(x=>x.tel==t&&x.formation_id==fid))return alert('Vous êtes déjà inscrit à cette formation.');
+ i.code=h;await saveI(i);pop(`<h3>✅ Demande envoyée</h3><p>Après vérification de votre paiement, connectez-vous avec votre numéro et votre code secret.</p><button onclick="close_()">OK</button>`)}
+async function space(){const q=L('stu',null);
+ if(!q){$('#app').innerHTML=`<main style="max-width:440px"><h2>Connexion</h2><div class="box"><label>Compte Gmail ou numéro de téléphone</label><input id="st" placeholder="exemple@gmail.com"><label>Mot de passe</label><input id="sk" type="password"><button onclick="stuLogin()">Se connecter</button><p class="note">Utilisez le numéro et le code secret choisis lors de votre inscription. L'accès s'ouvre après l'approbation de votre paiement.</p></div></main>`;return}
+ $('#app').innerHTML=`<main style="max-width:560px"><div class="row"><h2 style="margin:0;text-align:left">Mon espace</h2><button class="g s" onclick="stuOut()">Déconnexion</button></div><div id="sp" style="margin-top:16px"></div><button class="g" style="margin-top:8px" onclick="go('home')">➕ Choisir une autre formation</button></main>`;openSpace()}
+async function stuLogin(){const x=$('#st').value.trim().toLowerCase(),pw=$('#sk').value,I=await getI();if(x.replace(/gmail\.co$/,'gmail.com')==ADMIN.email&&await sha(ADMIN.email+'|'+pw)==ADMIN.h){adm=true;sessionStorage.setItem('adm','1');return go('admin')}let ok=null;for(const r of I.filter(i=>i.email==x||i.tel==x)){const h=await sha(r.tel+'|'+pw);if(r.code==h){ok={tel:r.tel,h};break}}if(!ok)return alert('Compte ou mot de passe incorrect.');S('stu',ok);space()}
+function stuOut(){localStorage.removeItem('stu');go('home')}
+async function openSpace(){const q=L('stu',null);if(!q)return;const [I,F]=[await getI(),await getF()],mine=I.filter(i=>i.tel==q.tel&&i.code==q.h);
+ $('#sp').innerHTML=mine.length?mine.map(i=>{const f=F.find(x=>x.id==i.formation_id)||{titre:'?',videos:[]},V=f.videos||[],d=V.filter((v,k)=>(i.progress||{})[k]?.done).length,p=V.length?Math.round(d/V.length*100):0;
+ return `<div class="box"><div class="row"><h3 style="margin:0">${e(f.titre)}</h3><span class="tag ${i.statut=='approuve'?'ok':'wa'}">${i.statut=='approuve'?'Approuvée':i.statut=='refuse'?'Refusée':'En attente'}</span></div>${i.statut=='approuve'?`<div class="bar" style="margin:10px 0"><i style="width:${p}%"></i></div><div class="note">${p}% terminé (${d}/${V.length})</div>`+V.map((v,k)=>`<div class="vl" onclick="play('${i.id}',${k})"><span>▶ ${e(v.t)}</span><span class="tag ${(i.progress||{})[k]?.done?'ok':''}">${(i.progress||{})[k]?.done?'✓ Terminé':e(v.min||'')+' min'}</span></div>`).join('')||'<p class="note">Les vidéos arrivent bientôt.</p>':'<p class="note">Votre paiement est en cours de vérification.</p>'}</div>`}).join(''):'<p class="note">Aucune inscription trouvée.</p>'}
+function upImg(inp){const fl=inp.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,900/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);window.up=c.toDataURL('image/jpeg',.78);$('#fm').value='';$('#pv').style.backgroundImage=`url(${window.up})`;$('#pv').style.backgroundSize='cover'};im.src=r.result};r.readAsDataURL(fl)}
+async function course(id){const f=(await getF()).find(x=>x.id==id);if(!f)return go('home');const V=f.videos||[],tot=V.reduce((a,v)=>a+(+v.min||0),0);
+ $('#app').innerHTML=`<div class="cover" style="${gr(f)}"><div class="ov"><span class="eyebrow">FORMATION</span><h1>${e(f.titre)}</h1></div></div><main style="max-width:860px"><div class="box row" style="flex-wrap:wrap"><div><span class="pr">${e(f.prix)} G</span><div class="note">Accès illimité · Paiement MonCash / NatCash</div></div><div class="acts"><button onclick="enroll('${e(f.id)}')">S'inscrire</button><button class="g" onclick="go('space')">🔑 Connexion</button></div></div><h2>À propos de la formation</h2><p style="line-height:1.8;text-align:center">${e(f.description)}</p><div class="steps" style="margin-top:20px"><div class="box feat"><i>🎬</i><b>${V.length}</b><span>leçons vidéo</span></div><div class="box feat"><i>⏱️</i><b>${tot} min</b><span>de contenu</span></div><div class="box feat"><i>🏆</i><b>Progression</b><span>suivie leçon par leçon</span></div></div><h2>Programme</h2>${V.map((v,k)=>`<div class="vl" style="cursor:default"><span>🔒 ${k+1}. ${e(v.t)}</span><span class="tag">${e(v.min||'')} min</span></div>`).join('')||'<p class="note" style="text-align:center">Programme bientôt disponible.</p>'}<div style="text-align:center;margin-top:26px"><button onclick="enroll('${e(f.id)}')">S'inscrire maintenant</button></div></main>`}
+go('home');
+</script></body></html>
